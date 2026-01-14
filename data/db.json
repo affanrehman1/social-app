@@ -1,0 +1,63 @@
+{
+  "users": [
+    {
+      "_id": "user_1",
+      "username": "Alice",
+      "bio": "Loves coding and coffee",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice",
+      "followers": [],
+      "following": [],
+      "createdAt": "2026-01-14T12:16:05.781Z"
+    },
+    {
+      "_id": "user_2",
+      "username": "Bob",
+      "bio": "Digital nomad",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
+      "followers": [],
+      "following": [],
+      "createdAt": "2026-01-14T12:16:05.782Z"
+    },
+    {
+      "_id": "user_1768393187559",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=alibot",
+      "followers": [],
+      "following": [],
+      "createdAt": "2026-01-14T12:19:47.559Z",
+      "username": "alibot"
+    },
+    {
+      "_id": "user_1768394619761",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Coco",
+      "followers": [],
+      "following": [],
+      "createdAt": "2026-01-14T12:43:39.761Z",
+      "username": "mustafabot"
+    }
+  ],
+  "posts": [
+    {
+      "_id": "post_1",
+      "content": "Just set up my new social app! 🚀",
+      "author": "user_1",
+      "likes": [],
+      "createdAt": "2026-01-14T12:14:25.782Z"
+    },
+    {
+      "_id": "post_2",
+      "content": "Hello world! This is a mock post.",
+      "author": "user_2",
+      "likes": [
+        "user_1"
+      ],
+      "createdAt": "2026-01-14T12:16:05.782Z"
+    },
+    {
+      "_id": "post_1768393194360",
+      "likes": [],
+      "createdAt": "2026-01-14T12:19:54.360Z",
+      "content": "i am a bot",
+      "author": "user_1768393187559"
+    }
+  ]
+}
