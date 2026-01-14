@@ -28,27 +28,33 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
     await dbConnect();
     const { id } = await params;
+    console.log(`[DELETE] Attempting to delete user: ${id}`);
 
     try {
         const user = await User.findById(id);
         if (!user) {
+            console.log(`[DELETE] User not found: ${id}`);
             return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 });
         }
 
         // Delete all posts by this user
-        await Post.deleteMany({ author: id });
+        const deletePostsResult = await Post.deleteMany({ author: id });
+        console.log(`[DELETE] Deleted posts for user ${id}:`, deletePostsResult);
 
         // Remove this user's likes from ALL posts
-        await Post.updateMany(
+        const updateLikesResult = await Post.updateMany(
             { likes: id },
             { $pull: { likes: id } }
         );
+        console.log(`[DELETE] Removed likes for user ${id}:`, updateLikesResult);
 
         // Delete the user
-        await User.findByIdAndDelete(id);
+        const deleteUserResult = await User.findByIdAndDelete(id);
+        console.log(`[DELETE] Deleted user ${id}:`, deleteUserResult);
 
         return NextResponse.json({ success: true, message: 'Account deleted successfully' });
     } catch (error) {
+        console.error(`[DELETE] Error deleting user ${id}:`, error);
         return NextResponse.json({ success: false, error: error.message }, { status: 400 });
     }
 }

@@ -1,13 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import EditProfileModal from './EditProfileModal';
+import DeleteAccountModal from './DeleteAccountModal';
 
 export default function ProfileHeader({ user }) {
     const [currentUserId, setCurrentUserId] = useState(null);
     const [isFollowing, setIsFollowing] = useState(false);
     const [followersCount, setFollowersCount] = useState(user.followers.length);
     const [showEditModal, setShowEditModal] = useState(false);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const router = useRouter();
 
     useEffect(() => {
         const storedUser = localStorage.getItem('currentUser');
@@ -43,22 +47,34 @@ export default function ProfileHeader({ user }) {
     return (
         <div className="card" style={{ textAlign: 'center', position: 'relative', padding: '32px', border: '1px solid var(--border)', backgroundColor: 'var(--surface)', borderRadius: '16px' }}>
             {isOwnProfile && (
-                <button
-                    onClick={() => setShowEditModal(true)}
-                    className="btn"
-                    style={{
-                        position: 'absolute',
-                        top: '20px',
-                        right: '20px',
-                        padding: '8px 16px',
-                        fontSize: '0.85rem',
-                        backgroundColor: 'var(--surface-hover)',
-                        border: '1px solid var(--border)',
-                        color: 'var(--text)'
-                    }}
-                >
-                    Edit Profile
-                </button>
+                <div style={{ position: 'absolute', top: '20px', right: '20px', display: 'flex', gap: '10px' }}>
+                    <button
+                        onClick={() => setShowDeleteModal(true)}
+                        className="btn"
+                        style={{
+                            padding: '8px 16px',
+                            fontSize: '0.85rem',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            border: '1px solid var(--danger)',
+                            color: 'var(--danger)'
+                        }}
+                    >
+                        Delete Account
+                    </button>
+                    <button
+                        onClick={() => setShowEditModal(true)}
+                        className="btn"
+                        style={{
+                            padding: '8px 16px',
+                            fontSize: '0.85rem',
+                            backgroundColor: 'var(--surface-hover)',
+                            border: '1px solid var(--border)',
+                            color: 'var(--text)'
+                        }}
+                    >
+                        Edit Profile
+                    </button>
+                </div>
             )}
 
             <div
@@ -130,6 +146,13 @@ export default function ProfileHeader({ user }) {
                 <EditProfileModal
                     user={user}
                     onClose={() => setShowEditModal(false)}
+                />
+            )}
+
+            {showDeleteModal && (
+                <DeleteAccountModal
+                    user={user}
+                    onClose={() => setShowDeleteModal(false)}
                 />
             )}
         </div>

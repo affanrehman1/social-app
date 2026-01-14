@@ -39,32 +39,6 @@ export default function EditProfileModal({ user, onClose }) {
         }
     };
 
-    const handleDelete = async () => {
-        if (!confirm('Are you sure you want to delete your account? This action cannot be undone and will delete all your posts.')) {
-            return;
-        }
-
-        setLoading(true);
-        try {
-            const res = await fetch(`/api/users/${user._id}`, {
-                method: 'DELETE',
-            });
-
-            if (res.ok) {
-                localStorage.removeItem('currentUser');
-                window.dispatchEvent(new Event('user-login'));
-                router.push('/login');
-            } else {
-                alert('Failed to delete account');
-            }
-        } catch (error) {
-            console.error(error);
-            alert('An error occurred');
-        } finally {
-            setLoading(false);
-        }
-    };
-
     return (
         <div style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
@@ -128,47 +102,31 @@ export default function EditProfileModal({ user, onClose }) {
                     />
                 </div>
 
-                <div className="flex-between">
+                <div className="flex" style={{ justifyContent: 'flex-end', gap: '12px' }}>
                     <button
-                        onClick={handleDelete}
+                        onClick={onClose}
                         className="btn"
                         style={{
-                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                            border: '1px solid var(--danger)',
-                            color: 'var(--danger)',
+                            backgroundColor: 'transparent',
+                            border: '1px solid var(--border)',
+                            color: 'var(--text-secondary)',
+                            fontWeight: '500'
+                        }}
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        onClick={handleSave}
+                        className="btn"
+                        disabled={loading}
+                        style={{
+                            backgroundColor: 'var(--primary)',
+                            color: 'black',
                             fontWeight: '600'
                         }}
-                        disabled={loading}
                     >
-                        Delete Account
+                        {loading ? 'Saving...' : 'Save Changes'}
                     </button>
-
-                    <div className="flex" style={{ gap: '12px' }}>
-                        <button
-                            onClick={onClose}
-                            className="btn"
-                            style={{
-                                backgroundColor: 'transparent',
-                                border: '1px solid var(--border)',
-                                color: 'var(--text-secondary)',
-                                fontWeight: '500'
-                            }}
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            onClick={handleSave}
-                            className="btn"
-                            disabled={loading}
-                            style={{
-                                backgroundColor: 'var(--primary)',
-                                color: 'black',
-                                fontWeight: '600'
-                            }}
-                        >
-                            {loading ? 'Saving...' : 'Save Changes'}
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>

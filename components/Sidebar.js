@@ -42,6 +42,8 @@ export default function Sidebar() {
 
     const username = currentUserId ? JSON.parse(localStorage.getItem('currentUser') || '{}').username : '';
 
+    if (pathname === '/login') return null;
+
     return (
         <aside style={{
             width: '260px',
